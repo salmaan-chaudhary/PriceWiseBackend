@@ -7,9 +7,8 @@ import org.springframework.web.bind.annotation.*
 class ChatController(private val service: ChatService) {
 
     @PostMapping
-    fun chat(@RequestBody req: ChatRequest): ChatResponse {
-        val reply = service.chat(req.message, req.sessionId)
-        return ChatResponse(req.sessionId, reply)
+    fun chat(@RequestBody req: ChatRequest): ChatResult {
+        return service.chat(req.message, req.sessionId)
     }
 
     @DeleteMapping("/{sessionId}")
